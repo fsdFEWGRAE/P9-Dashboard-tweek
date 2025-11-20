@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>P9 Admin Dashboard</title>
+</head>
+<body style="font-family:sans-serif;background:#111;color:#fff;padding:20px">
+  <h1>P9 Admin Dashboard</h1>
+
+  <button onclick="loadUsers()">Load Users</button>
+  <pre id="users"></pre>
+
+  <h2>Add User</h2>
+  <input id="u" placeholder="username">
+  <input id="p" placeholder="password">
+  <button onclick="addUser()">Add</button>
+
+  <script>
+  async function loadUsers(){
+    const r=await fetch("/admin/list");
+    const d=await r.json();
+    users.textContent=JSON.stringify(d,null,2);
+  }
+  async function addUser(){
+    const username=u.value, password=p.value;
+    await fetch("/admin/addUser",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username,password})});
+    loadUsers();
+  }
+  </script>
+</body>
+</html>
